@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Transições CSS: Transform</title>
+<style>
+  :root{
+    --bg: #0f172a;          /* slate-900 */
+    --panel: #111827;       /* gray-900 */
+    --ink: #e5e7eb;         /* gray-200 */
+    --muted: #94a3b8;       /* slate-400 */
+    --accent: #22d3ee;      /* cyan-400 */
+    --card: #0b1220;        /* deep panel */
+    --box: #1f2937;         /* gray-800 */
+    --ok:  #10b981;         /* emerald-500 */
+  }
+
+  *{ box-sizing: border-box; }
+  body{
+    margin:0; background: radial-gradient(1200px 600px at 10% 0%, #0b1220 0%, var(--bg) 50%, #0a1020 100%);
+    color: var(--ink); font: 500 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial;
+  }
+
+  .wrap{
+    display:grid; grid-template-columns: 1fr 1fr; gap:22px;
+    min-height:100dvh; padding:24px;
+  }
+
+  .pane{
+    background: linear-gradient(180deg, var(--panel), #0b1020);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:16px; padding:20px; overflow:auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03);
+  }
+
+  .title{
+    display:flex; align-items:center; gap:10px; margin:0 0 16px 0;
+    font-weight:700; letter-spacing:.3px;
+  }
+  .pill{
+    font: 700 12px/1 system-ui;
+    color:#001e1c; background: linear-gradient(90deg, var(--ok), #22d3ee);
+    border-radius:999px; padding:8px 10px; text-transform:uppercase;
+  }
+
+  /* --- Coluna de Código --- */
+  pre{
+    margin:0 0 22px 0; padding:16px; border-radius:12px; overflow:auto;
+    background: #0b1020; color:#e2e8f0; border:1px solid rgba(255,255,255,.06);
+  }
+  code{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size:13px; }
+
+  /* --- Coluna de Demos --- */
+  .grid{
+    display:grid; gap:16px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .card{
+    background: var(--card);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:16px; padding:16px;
+  }
+  .card h3{
+    margin:0 0 10px 0; font-size:15px; font-weight:700; color:#e2e8f0;
+  }
+  .card p{
+    margin:0 0 12px 0; color: var(--muted); font-size:13px;
+  }
+
+  .box{
+    height:110px; border-radius:12px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0)),
+      linear-gradient(135deg, rgba(34,211,238,.35), rgba(16,185,129,.18));
+    border:1px solid rgba(255,255,255,.14);
+    display:grid; place-items:center; color:#d1fae5;
+    letter-spacing:.4px; font-weight:700;
+    /* O segredo: animar transform */
+    transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s, filter .45s;
+    will-change: transform, filter;
+  }
+  .box:hover{ box-shadow: 0 20px 60px rgba(0,0,0,.45); filter: saturate(1.08); }
+
+  /* Efeitos individuais (aplicados no :hover) */
+  .translateX:hover     { transform: translateX(24px); }
+  .translateY:hover     { transform: translateY(-18px); }
+  .rotate:hover         { transform: rotate(12deg); }
+  .rotateX:hover        { transform: perspective(700px) rotateX(22deg); }
+  .rotateY:hover        { transform: perspective(700px) rotateY(-22deg); }
+  .scale:hover          { transform: scale(1.12); }
+  .scaleX:hover         { transform: scaleX(1.25); }
+  .scaleY:hover         { transform: scaleY(1.25); }
+  .skew:hover           { transform: skew(10deg, 3deg); }
+  .combo:hover          { transform: translateY(-10px) rotate(6deg) scale(1.08); }
+  .perspective:hover    { transform: perspective(600px) rotateY(30deg) translateZ(0); transform-style: preserve-3d; }
+  .origin:hover         { transform-origin: 0% 100%; transform: rotate(12deg) scale(1.05); }
+
+  /* Extra: transição suave de cor/borda (opcional) */
+  .soft:hover{
+    border-color: rgba(34,211,238,.6);
+  }
+
+  /* Responsivo */
+  @media (max-width: 980px){
+    .wrap{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- LADO ESQUERDO: CÓDIGO -->
+    <section class="pane">
+      <h2 class="title"><span class="pill">Código</span> HTML & CSS para transições de transform</h2>
+
+<pre><code>&lt;!-- HTML (lado direito são os cards/demos) --&gt;
+&lt;div class="grid"&gt;
+  &lt;div class="card"&gt;
+    &lt;h3&gt;translateX&lt;/h3&gt;
+    &lt;div class="box translateX"&gt;Passe o mouse&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;!-- ...repita para os outros efeitos... --&gt;
+&lt;/div&gt;</code></pre>
+
+<pre><code>/* CSS - regra base de transição */
+.box{
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Efeito no :hover */
+.translateX:hover { transform: translateX(24px); }
+.translateY:hover { transform: translateY(-18px); }
+.rotate:hover     { transform: rotate(12deg); }
+.rotateX:hover    { transform: perspective(700px) rotateX(22deg); }
+.rotateY:hover    { transform: perspective(700px) rotateY(-22deg); }
+.scale:hover      { transform: scale(1.12); }
+.scaleX:hover     { transform: scaleX(1.25); }
+.scaleY:hover     { transform: scaleY(1.25); }
+.skew:hover       { transform: skew(10deg, 3deg); }
+.combo:hover      { transform: translateY(-10px) rotate(6deg) scale(1.08); }
+.perspective:hover{ transform: perspective(600px) rotateY(30deg); }
+.origin:hover     { transform-origin: 0% 100%; transform: rotate(12deg) scale(1.05); }</code></pre>
+
+<pre><code>/* Dicas:
+1) Sempre anime a propriedade transform (e não top/left) para melhor performance.
+2) Use perspective(...) ao animar rotateX/rotateY para dar efeito 3D realista.
+3) Combine transformações: translate + rotate + scale no mesmo transform.
+4) Ajuste transform-origin para mudar o "pivô" da rotação/escala. */</code></pre>
+    </section>
+
+    <!-- LADO DIREITO: RESULTADO -->
+    <section class="pane">
+      <h2 class="title"><span class="pill">Resultado</span> Passe o mouse nos cards</h2>
+
+      <div class="grid">
+        <div class="card">
+          <h3>translateX</h3>
+          <p>Move no eixo X.</p>
+          <div class="box translateX soft">translateX(24px)</div>
+        </div>
+
+        <div class="card">
+          <h3>translateY</h3>
+          <p>Move no eixo Y.</p>
+          <div class="box translateY soft">translateY(-18px)</div>
+        </div>
+
+        <div class="card">
+          <h3>rotate</h3>
+          <p>Rotação 2D simples.</p>
+          <div class="box rotate soft">rotate(12deg)</div>
+        </div>
+
+        <div class="card">
+          <h3>rotateX</h3>
+          <p>Rotação 3D no eixo X.</p>
+          <div class="box rotateX soft">perspective + rotateX</div>
+        </div>
+
+        <div class="card">
+          <h3>rotateY</h3>
+          <p>Rotação 3D no eixo Y.</p>
+          <div class="box rotateY soft">perspective + rotateY</div>
+        </div>
+
+        <div class="card">
+          <h3>scale</h3>
+          <p>Escala uniforme.</p>
+          <div class="box scale soft">scale(1.12)</div>
+        </div>
+
+        <div class="card">
+          <h3>scaleX</h3>
+          <p>Escala somente no X.</p>
+          <div class="box scaleX soft">scaleX(1.25)</div>
+        </div>
+
+        <div class="card">
+          <h3>scaleY</h3>
+          <p>Escala somente no Y.</p>
+          <div class="box scaleY soft">scaleY(1.25)</div>
+        </div>
+
+        <div class="card">
+          <h3>skew</h3>
+          <p>Cisalhamento (inclinação).</p>
+          <div class="box skew soft">skew(10deg, 3deg)</div>
+        </div>
+
+        <div class="card">
+          <h3>combo</h3>
+          <p>translate + rotate + scale.</p>
+          <div class="box combo soft">combo</div>
+        </div>
+
+        <div class="card">
+          <h3>perspective + rotateY</h3>
+          <p>Efeito de carta 3D.</p>
+          <div class="box perspective soft">3D tilt</div>
+        </div>
+
+        <div class="card">
+          <h3>transform-origin</h3>
+          <p>Muda o pivô de rotação/escala.</p>
+          <div class="box origin soft">origin: 0% 100%</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
